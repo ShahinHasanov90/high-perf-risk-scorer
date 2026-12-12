@@ -4,7 +4,7 @@
 ![CMake](https://img.shields.io/badge/build-CMake-brightgreen.svg)
 ![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)
 
-Blazing-fast customs declaration risk scoring engine written in C. Processes **1M+ declarations/sec** on a single core. Features rule-based scoring with configurable weights, SIMD-optimized numeric comparisons, and memory-mapped I/O for batch processing.
+Customs declaration risk scoring engine written in C11. Single-threaded, streaming two-pass CSV pipeline with rule-based scoring and configurable weights. Measured end-to-end throughput: **636K declarations/sec** (1M rows, single core, 2.30 GHz cloud Xeon) (see [Performance](#performance) for setup and how to reproduce).
 
 ## Architecture
 
@@ -25,23 +25,43 @@ Blazing-fast customs declaration risk scoring engine written in C. Processes **1
 ### Components
 
 - **Rule Engine** -- Evaluates individual risk rules (price deviation, weight anomaly, first-time entity, route frequency, HS code tier)
-- **Feature Extractor** -- High-speed CSV parser with streaming support and quoted field handling
+- **Feature Extractor** -- Streaming CSV parser with quoted field handling
 - **Score Aggregator** -- Computes weighted composite risk scores and classifies declarations
 - **Output Writer** -- Writes scored results in CSV format
 - **Config** -- YAML-like configuration for rule weights, thresholds, and toggles
 - **Hashmap** -- Open-addressing hash table for entity lookup and historical baselines
 - **Statistics** -- Online mean/variance (Welford's) and percentile estimation (P2 algorithm)
 
-## Performance Benchmarks
+## Performance
 
-| Dataset Size | Time (sec) | Throughput (decl/sec) | Memory (MB) |
-|-------------|-----------|----------------------|-------------|
-| 100,000     | 0.08      | 1,250,000            | 12          |
-| 500,000     | 0.39      | 1,282,000            | 48          |
-| 1,000,000   | 0.77      | 1,298,000            | 92          |
-| 5,000,000   | 3.82      | 1,309,000            | 410         |
+End-to-end numbers from `risk_scorer` itself (its `CLOCK_MONOTONIC` timers, file I/O included):
 
-*Benchmarked on Intel i7-12700K, single-threaded, compiled with `-O3 -march=native`.*
+- **Pass 1**: read + parse CSV + build baselines
+- **Pass 2**: read + parse CSV + score + write the output CSV
+- **End-to-end**: declarations / (pass 1 + pass 2 time)
+
+| Rows | Pass 1 (decl/s) | Pass 2 (decl/s) | End-to-end time (s) | End-to-end (decl/s) | Peak RSS (MB) |
+|---:|---:|---:|---:|---:|---:|
+| 100,000 | 2,040,816 | 800,000 | 0.177 | 564,972 | 10.1 |
+| 1,000,000 | 2,217,295 | 881,834 | 1.572 | 636,132 | 9.9 |
+| 5,000,000 | 2,217,295 | 916,422 | 7.736 | 646,329 | 9.9 |
+
+Setup:
+
+- **Hardware**: Intel Xeon @ 2.30GHz, 4 vCPU, cloud VM (KVM). Shared, so expect some run-to-run variance.
+- **Threads**: single-threaded (the scorer uses one core).
+- **Compiler**: GCC 13.3.0, repo Release flags `-O3 -DNDEBUG -march=native`.
+- **Input**: synthetic declarations from `bench/generate_data.py` (seed 12345, 8 columns, ~53 bytes/row).
+- **Method**: median of 5 runs per size; peak RSS from one extra run. The timer prints 1 ms resolution, so the 100,000-row pass figures are only accurate to a few percent.
+
+Reproduce:
+
+```bash
+make bench                                   # 100K, 1M, 5M rows, 5 runs each
+make bench BENCH_ROWS="1000000" BENCH_RUNS=9 # custom sizes / runs
+```
+
+Memory stays at about 10 MB regardless of input size, because records are streamed line by line (`fgets`) and only per-entity, per-route and per-HS-code baselines are kept.
 
 ## Build Instructions
 
@@ -68,10 +88,10 @@ make -j$(nproc)
 ### Build with Make (convenience wrapper)
 
 ```bash
-make build          # Release build
+make build          # Release build (-O3 -march=native)
 make debug          # Debug build
 make test           # Run all tests
-make bench          # Generate data and run benchmark
+make bench          # Generate data and run benchmark (median of 5 runs)
 make clean          # Clean build artifacts
 ```
 

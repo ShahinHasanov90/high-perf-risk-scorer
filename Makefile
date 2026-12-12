@@ -4,7 +4,7 @@
 #   make build   - Release build
 #   make debug   - Debug build (with sanitizers)
 #   make test    - Build and run all tests
-#   make bench   - Generate test data and run benchmark
+#   make bench   - Generate test data and run benchmark (median of BENCH_RUNS)
 #   make clean   - Remove all build artifacts
 #   make help    - Show available targets
 
@@ -12,9 +12,8 @@
 
 BUILD_DIR     := build
 DEBUG_DIR     := build-debug
-BENCH_ROWS    := 100000
-BENCH_INPUT   := bench/test_data.csv
-BENCH_OUTPUT  := bench/scored_output.csv
+BENCH_ROWS    := 100000 1000000 5000000
+BENCH_RUNS    := 5
 
 build:
 	@echo "==> Building release..."
@@ -34,17 +33,14 @@ test: build
 	@echo "==> Tests complete."
 
 bench: build
-	@echo "==> Generating benchmark data ($(BENCH_ROWS) rows)..."
-	@python3 bench/generate_data.py --rows $(BENCH_ROWS) --output $(BENCH_INPUT)
-	@echo "==> Running benchmark..."
-	@time $(BUILD_DIR)/risk_scorer -i $(BENCH_INPUT) -o $(BENCH_OUTPUT) -v
+	@echo "==> Running benchmark (rows: $(BENCH_ROWS); runs: $(BENCH_RUNS))..."
+	@python3 bench/run_bench.py --binary $(BUILD_DIR)/risk_scorer --rows $(BENCH_ROWS) --runs $(BENCH_RUNS)
 	@echo "==> Benchmark complete."
-	@wc -l $(BENCH_OUTPUT)
 
 clean:
 	@echo "==> Cleaning build artifacts..."
 	@rm -rf $(BUILD_DIR) $(DEBUG_DIR)
-	@rm -f $(BENCH_INPUT) $(BENCH_OUTPUT)
+	@rm -f bench/*.csv
 	@echo "==> Clean complete."
 
 help:
