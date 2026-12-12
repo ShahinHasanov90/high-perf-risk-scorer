@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build (Release)
+        run: make build
+
+      - name: Unit tests
+        run: make test
+
+      - name: Debug build (ASan/UBSan) + tests
+        run: |
+          make debug
+          ./build-debug/test_runner
+
+      # Smoke test only: checks the benchmark runs end to end.
+      # CI runners are shared, so no speed is asserted.
+      - name: Benchmark smoke test
+        run: make bench BENCH_ROWS=10000 BENCH_RUNS=1

@@ -15,9 +15,10 @@
  * Test framework macros
  * -------------------------------------------------------------------------- */
 
-static int tests_run    = 0;
-static int tests_passed = 0;
-static int tests_failed = 0;
+/* Shared with the other test_*.c files via `extern`. */
+int tests_run    = 0;
+int tests_passed = 0;
+int tests_failed = 0;
 
 #define TEST_ASSERT(cond) \
     do { \

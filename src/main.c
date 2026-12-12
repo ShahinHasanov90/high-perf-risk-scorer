@@ -9,6 +9,9 @@
  *   risk_scorer -i <input.csv> -o <output.csv> [-c <config.conf>] [-v] [-h]
  */
 
+/* clock_gettime/CLOCK_MONOTONIC are POSIX, not ISO C11 (CMake sets -std=c11). */
+#define _POSIX_C_SOURCE 199309L
+
 #include "../include/common.h"
 #include "../include/declaration.h"
 #include "parser.h"

@@ -4,8 +4,12 @@
  * Parses INI-style configuration files with [section] headers and key = value pairs.
  */
 
+/* strcasecmp is POSIX (<strings.h>), not ISO C11 (CMake sets -std=c11). */
+#define _POSIX_C_SOURCE 200809L
+
 #include "config.h"
 #include <ctype.h>
+#include <strings.h>
 
 /* --------------------------------------------------------------------------
  * Internal helpers
