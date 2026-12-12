@@ -4,7 +4,7 @@
 ![CMake](https://img.shields.io/badge/build-CMake-brightgreen.svg)
 ![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)
 
-Customs declaration risk scoring engine written in C11. Single-threaded, streaming two-pass CSV pipeline with rule-based scoring and configurable weights. Measured end-to-end throughput: **636K declarations/sec** (1M rows, single core, 2.30 GHz cloud Xeon) (see [Performance](#performance) for setup and how to reproduce).
+Customs declaration risk scoring engine written in C11. Single-threaded, streaming two-pass CSV pipeline with rule-based scoring and configurable weights. Measured end-to-end throughput: **636K declarations/sec** (1M rows, single core, 2.30 GHz cloud Xeon). See [Performance](#performance) for setup and how to reproduce.
 
 ## Architecture
 
