@@ -133,6 +133,7 @@ rs_error_t csv_parse_line(const char *line, char fields[][MAX_FIELD_LEN],
     size_t field_idx = 0;
     size_t char_idx = 0;
     bool in_quotes = false;
+    bool line_ended = false;
 
     while (*line != '\0' && field_idx < max_fields) {
         char c = *line;
@@ -142,6 +143,7 @@ rs_error_t csv_parse_line(const char *line, char fields[][MAX_FIELD_LEN],
             if (!in_quotes) {
                 fields[field_idx][char_idx] = '\0';
                 field_idx++;
+                line_ended = true;
                 break;
             }
             /* Inside quoted field, include the newline. */
@@ -196,7 +198,7 @@ rs_error_t csv_parse_line(const char *line, char fields[][MAX_FIELD_LEN],
     }
 
     /* Handle last field if line didn't end with newline. */
-    if (field_idx < max_fields && (char_idx > 0 || field_idx > 0)) {
+    if (!line_ended && field_idx < max_fields && (char_idx > 0 || field_idx > 0)) {
         if (char_idx > 0 || (field_idx > 0 && *(line - 1) == ',')) {
             fields[field_idx][char_idx] = '\0';
             field_idx++;
