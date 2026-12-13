@@ -1,7 +1,7 @@
 /**
- * declaration.h -- Declaration struct definition for customs risk scoring.
+ * declaration.h -- Declaration struct definition for import risk scoring.
  *
- * Represents a single customs declaration with all relevant fields
+ * Represents a single import declaration with all relevant fields
  * needed for risk assessment.
  */
 
@@ -15,7 +15,7 @@
  * -------------------------------------------------------------------------- */
 
 /**
- * Customs declaration record.
+ * Import declaration record.
  *
  * All string fields are fixed-size to avoid heap allocation per record,
  * enabling cache-friendly sequential processing.

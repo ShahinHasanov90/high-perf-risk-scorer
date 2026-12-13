@@ -2,7 +2,7 @@
  * parser.c -- Fast CSV parser implementation.
  *
  * Handles RFC 4180 quoted fields, streaming line-by-line parsing,
- * and efficient type conversion for customs declaration data.
+ * and efficient type conversion for import declaration data.
  */
 
 #include "parser.h"

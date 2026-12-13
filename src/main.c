@@ -2,7 +2,7 @@
  * main.c -- CLI entry point for the high-performance risk scoring engine.
  *
  * Parses command-line arguments, loads configuration, processes an input
- * CSV file of customs declarations, scores each declaration, and writes
+ * CSV file of import declarations, scores each declaration, and writes
  * the results to an output CSV file.
  *
  * Usage:

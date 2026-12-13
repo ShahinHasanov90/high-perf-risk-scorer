@@ -4,7 +4,7 @@
 ![CMake](https://img.shields.io/badge/build-CMake-brightgreen.svg)
 ![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)
 
-Blazing-fast customs declaration risk scoring engine written in C. Processes **1M+ declarations/sec** on a single core. Features rule-based scoring with configurable weights, SIMD-optimized numeric comparisons, and memory-mapped I/O for batch processing.
+Risk scoring engine for import declarations, written in C. Features rule-based scoring with configurable weights, a streaming CSV parser, and fixed-size records that avoid per-row heap allocation.
 
 ## Architecture
 
@@ -34,14 +34,7 @@ Blazing-fast customs declaration risk scoring engine written in C. Processes **1
 
 ## Performance Benchmarks
 
-| Dataset Size | Time (sec) | Throughput (decl/sec) | Memory (MB) |
-|-------------|-----------|----------------------|-------------|
-| 100,000     | 0.08      | 1,250,000            | 12          |
-| 500,000     | 0.39      | 1,282,000            | 48          |
-| 1,000,000   | 0.77      | 1,298,000            | 92          |
-| 5,000,000   | 3.82      | 1,309,000            | 410         |
-
-*Benchmarked on Intel i7-12700K, single-threaded, compiled with `-O3 -march=native`.*
+No published benchmark yet. `make bench` generates synthetic data and times a local run.
 
 ## Build Instructions
 

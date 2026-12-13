@@ -1,5 +1,5 @@
 /**
- * rules.h -- Risk scoring rules for customs declarations.
+ * rules.h -- Risk scoring rules for import declarations.
  *
  * Each rule evaluates a specific risk factor and returns a score in [0.0, 1.0],
  * where 0.0 indicates no risk and 1.0 indicates maximum risk.

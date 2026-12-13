@@ -1,5 +1,5 @@
 /**
- * scorer.h -- Core scoring engine for customs declarations.
+ * scorer.h -- Core scoring engine for import declarations.
  *
  * Computes composite risk scores by evaluating all enabled rules,
  * applying configured weights, and classifying the result into

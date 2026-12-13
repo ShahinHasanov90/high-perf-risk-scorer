@@ -1,5 +1,5 @@
 /**
- * parser.h -- Fast CSV parser for customs declarations.
+ * parser.h -- Fast CSV parser for import declarations.
  *
  * Supports streaming line-by-line parsing, quoted fields (RFC 4180),
  * and efficient type conversion. Designed for minimal allocation overhead.

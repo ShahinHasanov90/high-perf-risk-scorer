@@ -234,7 +234,7 @@ rs_error_t rule_init_hs_risk_tiers(rule_context_t *ctx)
     /*
      * Risk tiers based on HS code chapters (first 2 digits).
      * Higher values indicate categories more commonly associated with
-     * customs fraud, undervaluation, or smuggling.
+     * trade fraud, undervaluation, or smuggling.
      */
 
     /* Ch 01-05: Live animals, animal products -- moderate */

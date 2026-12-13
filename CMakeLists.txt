@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.14)
 project(risk_scorer
     VERSION 1.0.0
-    DESCRIPTION "High-Performance Risk Scoring Engine for Customs Declarations"
+    DESCRIPTION "High-Performance Risk Scoring Engine for Import Declarations"
     LANGUAGES C
 )
 

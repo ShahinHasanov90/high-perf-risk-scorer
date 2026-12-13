@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-generate_data.py -- Generate synthetic customs declaration CSV data for benchmarking.
+generate_data.py -- Generate synthetic import declaration CSV data for benchmarking.
 
 Produces realistic-looking declaration records with controllable distributions
 for testing the risk scoring engine.
@@ -111,7 +111,7 @@ def generate_row(rng, row_id):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Generate synthetic customs declaration CSV data."
+        description="Generate synthetic import declaration CSV data."
     )
     parser.add_argument("--rows", type=int, default=100000,
                         help="Number of rows to generate (default: 100000)")
